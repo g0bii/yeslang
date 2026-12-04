@@ -297,15 +297,10 @@ const hashS=x=>{let h=2166136261;for(const c of x){h^=c.charCodeAt(0);h=Math.imu
 let sbClient=null;
 async function ensureSupabase(){
  if(roomApi)return true;
- let url=localStorage.getItem("lg-supabase-url")||"";
- let key=localStorage.getItem("lg-supabase-anon")||"";
- if(!url||!key){
-  url=prompt("Paste your Supabase Project URL (Project Settings → API):")||"";
-  if(!url)return false;
-  key=prompt("Paste your Supabase anon/public key (NOT the service-role key):")||"";
-  if(!key)return false;
-  localStorage.setItem("lg-supabase-url",url.trim());localStorage.setItem("lg-supabase-anon",key.trim());
- }
+ let url=localStorage.getItem("lg-supabase-url")||"https://psurqhptfwtgdibznxzb.supabase.co";
+ let key=localStorage.getItem("lg-supabase-anon")||"sb_publishable_JpbPy8lV4UB4Ph5e2vZVVg_I0tErVNr";
+ if(!url||!key){alert("Supabase is not configured. Please contact the game administrator.");return false}
+ localStorage.setItem("lg-supabase-url",url.trim());localStorage.setItem("lg-supabase-anon",key.trim());
  if(!window.supabase?.createClient){alert("Supabase client failed to load. Refresh and try again.");return false}
  try{sbClient=window.supabase.createClient(url.trim(),key.trim());roomApi={join:async(name)=>{
    const channel=sbClient.channel(name,{config:{presence:{key:crypto.randomUUID()},broadcast:{self:false}}});
